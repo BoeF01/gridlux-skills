@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gridlux-create-job",
+  "version": "1.3.0",
+  "description": "Zakázky měření osvětlení, půdorysy a první kalibrace v Gridluxu.",
+  "author": { "name": "Gridlux", "url": "https://gridlux.app" },
+  "homepage": "https://gridlux.app",
+  "repository": "https://github.com/BoeF01/gridlux-skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Gridlux",
+        "shortDescription": "Zakázky, půdorysy a první kalibrace",
+        "developerName": "Gridlux"
+      }
+    }
+  }
+}
