@@ -2,7 +2,7 @@
 name: gridlux
 description: Založení zakázky měření osvětlení v Gridluxu, vyhledání možné duplicity, připojení půdorysů a první kalibrace výkresu. Použij i pro samostatnou práci s půdorysem v existující zakázce.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # Gridlux
