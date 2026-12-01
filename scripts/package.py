@@ -1,4 +1,4 @@
-"""Build both customer archives from the same committed workflow."""
+"""Build the portable Gridlux plugin from its committed files."""
 import hashlib
 import json
 from pathlib import Path
@@ -21,7 +21,7 @@ def main():
     commit = git("rev-parse", "HEAD").decode().strip()
 
     def source(path):
-        return git("show", f"{commit}:{path}")
+        return git("show", f"{commit}:plugins/gridlux/{path}")
 
     manifest = source("plugin.json")
     version = json.loads(manifest)["version"]
@@ -33,25 +33,18 @@ def main():
 
     directory = ROOT / "dist" / commit
     directory.mkdir(parents=True, exist_ok=True)
-    hashes = {}
-    for client in ("codex", "chatgpt-work"):
-        work = client == "chatgpt-work"
-        prefix = "skills/gridlux/" if work else "gridlux/"
-        entries = {prefix + path: body for path, body in shared.items()}
-        if work:
-            entries["plugin.json"] = manifest
-            entries[prefix + "agents/openai.yaml"] += b'\npolicy:\n  products: ["CHAT"]\n'
-        archive = directory / f"gridlux-{client}-{version}.zip"
-        with ZipFile(archive, "w") as bundle:
-            for path, data in sorted(entries.items()):
-                entry = ZipInfo(path)
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                bundle.writestr(entry, data)
-        with ZipFile(archive) as bundle:
-            if bundle.testzip() or any(bundle.read(path) != data for path, data in entries.items()):
-                raise ValueError(f"Archive verification failed for {client}")
-        hashes[archive.name] = hashlib.sha256(archive.read_bytes()).hexdigest()
+    entries = {"plugin.json": manifest, **{f"skills/gridlux/{p}": body for p, body in shared.items()}}
+    archive = directory / f"gridlux-{version}.zip"
+    with ZipFile(archive, "w") as bundle:
+        for path, data in sorted(entries.items()):
+            entry = ZipInfo(path)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            bundle.writestr(entry, data)
+    with ZipFile(archive) as bundle:
+        if set(bundle.namelist()) != set(entries) or any(bundle.read(p) != data for p, data in entries.items()):
+            raise ValueError("Plugin archive verification failed")
+    hashes = {archive.name: hashlib.sha256(archive.read_bytes()).hexdigest()}
     record = {"version": version, "sourceCommit": commit, "sha256": hashes}
     (directory / "release.json").write_text(json.dumps(record, indent=2) + "\n")
     print(directory)

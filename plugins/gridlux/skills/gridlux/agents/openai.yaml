@@ -1,4 +1,4 @@
 interface:
   display_name: "Gridlux"
   short_description: "Zakázky měření osvětlení, půdorysy a první kalibrace"
-  default_prompt: "Použij $gridlux a založ zakázku z přiložené projektové dokumentace."
+  default_prompt: "Založ zakázku z přiložené projektové dokumentace."
