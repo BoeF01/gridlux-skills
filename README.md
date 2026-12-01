@@ -9,7 +9,7 @@ Na [instalační stránce Preview](https://preview.gridlux.app/about#ai-asistent
 V klientovi s podporou katalogů Git lze stejný plugin nainstalovat z tohoto repozitáře:
 
 ```sh
-codex plugin marketplace add BoeF01/gridlux-skills --ref v1.3.1
+codex plugin marketplace add BoeF01/gridlux-skills --ref catalog-v1.3.1
 codex plugin add gridlux-create-job@gridlux
 ```
 

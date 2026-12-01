@@ -5,6 +5,7 @@
     {
       "name": "gridlux-create-job",
       "source": { "source": "local", "path": "./plugins/gridlux" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }
   ]
